@@ -1,4 +1,23 @@
-/* Styles de base */
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Variables CSS pour la cohérence */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --accent-color: #3b82f6;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+    --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-hover: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset et styles de base */
 * {
     margin: 0;
     padding: 0;
@@ -6,345 +25,684 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #333;
-    background-color: #f9f9f9;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-light);
     line-height: 1.6;
-    padding-top: 60px; /* Ajuste cette valeur en fonction de la hauteur du header */
+    overflow-x: hidden;
+    padding-top: 80px;
 }
 
-/* Style pour le header */
+/* Animation de chargement de page */
+body {
+    animation: fadeInPage 0.8s ease-out;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header avec effet glassmorphism */
 header {
-    background-color: #048ac9de; /* Couleur de fond du header */
-    color: #fff;
+    background: rgba(37, 99, 235, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--white);
     position: fixed;
     top: 0;
     width: 100%;
     z-index: 1000;
-    height: 60px; /* Ajuster la hauteur du header ici */
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
 }
 
-/* Styles pour le logo */
-.nav-logo img {
-    height: 40px; /* Ajuste la taille du logo */
+header.scrolled {
+    background: rgba(37, 99, 235, 0.95);
+    padding: 10px 20px;
 }
 
-/* Styles pour le menu de navigation */
+/* Navigation */
 nav {
     display: flex;
     align-items: center;
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 30px;
     list-style: none;
-    padding: 0;
-    margin: 0;
+    margin-left: auto;
 }
 
 .nav-menu li {
-    margin-right: 20px;
+    position: relative;
 }
 
 .nav-menu a {
-    color: white;
+    color: var(--white);
     text-decoration: none;
-    padding: 10px;
-    display: block;
-    border-radius: 5px;
-    transition: background 0.3s;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.nav-menu a:hover::before {
+    left: 100%;
 }
 
 .nav-menu a:hover {
-    background: #555;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Style pour le menu burger */
-.burger-menu {
-    display: none; /* Caché par défaut sur les grands écrans */
-    cursor: pointer;
+.menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
 }
 
-.burger-menu div {
-    width: 30px;
-    height: 3px;
-    background: #fff;
-    margin: 6px 0;
-    transition: 0.3s;
-}
-
-/* Styles pour le contenu principal */
-main {
-    margin: 20px;
-    padding: 0 10px;
+.nav-menu a:hover .menu-icon {
+    transform: scale(1.1) rotate(5deg);
 }
 
 /* Style pour l'élément de menu actif */
 .menu-active a {
-    background-color: #555; /* Couleur de fond pour l'élément actif */
-    color: white; /* Couleur du texte pour l'élément actif */
-    font-weight: bold; /* Met en gras le texte pour l'élément actif */
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .menu-active a:hover {
-    background-color: #555; /* Couleur de fond au survol pour l'élément actif */
+    background-color: rgba(255, 255, 255, 0.25);
 }
 
-/* Style pour les icônes du menu */
-.menu-icon {
-    width: 20px; /* Largeur des icônes */
-    height: auto; /* Conserve les proportions des icônes */
-    margin-right: 8px; /* Espace entre l'icône et le texte */
-    vertical-align: middle; /* Aligne l'icône verticalement avec le texte */
+/* Menu burger amélioré */
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
 }
 
-/* Styles pour les articles */
-.articles {
-    padding: 20px;
+.burger-menu div {
+    width: 25px;
+    height: 3px;
+    background: var(--white);
+    margin: 5px 0;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: 3px;
+}
+
+.burger-menu.active div:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+.burger-menu.active div:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.burger-menu.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Main content avec animations */
+main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: calc(100vh - 200px);
+}
+
+/* Hero section pour la page d'accueil */
+.hero-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--gradient);
+    margin: -40px -20px 60px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 30px 30px;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: slideInUp 1s ease-out 0.3s forwards;
+}
+
+.hero-section p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: slideInUp 1s ease-out 0.6s forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Styles pour tous les contenus (articles, projets, etc.) */
+.article-detail,
+.articles,
+.project-detail,
+.company,
+.contact {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeInCard 1s ease-out 0.3s forwards;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.article-detail:hover,
+.project-detail:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+}
+
+.article-detail::before,
+.articles::before,
+.project-detail::before,
+.company::before,
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient);
+}
+
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Titres universels */
+h1, h2, h3 {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+/* Paragraphes et contenu */
+p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    color: var(--text-light);
+    transition: color 0.3s ease;
+}
+
+p:hover {
+    color: var(--text-dark);
+}
+
+/* Images universelles */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.article-detail img,
+.project-detail img {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    display: block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.article-detail img:hover,
+.project-detail img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Styles pour les grilles d'articles/projets */
+.article,
+.project {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.article:hover,
+.project:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.article-content,
+.project-content {
+    padding: 30px;
+}
+
+.article-content h2,
+.project-content h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/* Liens et boutons */
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.1);
+    transition: var(--transition);
+}
+
+.read-more:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+/* Contact spécifique */
+.contact-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.contact-info a:hover {
+    color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+/* Footer avec design moderne */
+footer {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    color: var(--white);
+    padding: 60px 20px 30px;
+    text-align: center;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.footer-container {
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.article {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 20px;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.footer-container > p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
 }
 
-.article img {
-    width: 100%; /* Assure que l'image ne dépasse pas la largeur de son conteneur */
-    height: auto; /* Conserve les proportions de l'image */
-    object-fit: cover; /* Ajuste la taille de l'image pour couvrir le conteneur tout en gardant les proportions */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.article-content {
-    padding: 20px;
-}
-
-.article-content h2 {
-    margin-top: 0;
-}
-
-.article-content p {
-    margin: 10px 0;
-}
-
-/* Style pour les images dans le contenu principal */
-.article-detail img {
-    max-width: 50%; /* Limite la largeur de l'image à 100% de son conteneur */
-    height: auto; /* Conserve les proportions de l'image */
-    display: auto; /* Supprime l'espace blanc sous l'image */
-    margin: 0 auto; /* Centre l'image horizontalement */
-}
-/* .article-detail {
-    max-width: 800px; /* Limite la largeur maximale du conteneur */
-    /* margin: 0 auto; Centre le conteneur sur la page */
-    /* padding: 20px; Ajoute un peu de padding pour respirer */
-/* /* }  */
-
-
-.read-more {
-    display: inline-block;
-    margin-top: 10px;
-    color: #053daeea;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.read-more:hover {
-    text-decoration: underline;
-}
-
-/* Styles pour les projets */
-.project {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 20px;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s;
-}
-
-.project img {
-    max-width: 100%; /* Ajuste la largeur maximale à 100% du conteneur */
-    height: auto; /* Conserve les proportions de l'image */
-    object-fit: cover; /* Assure que l'image couvre le conteneur sans distorsion */
-}
-
-.project-content {
-    padding: 20px;
-}
-
-.project-content h2 {
-    margin-top: 0;
-}
-
-.project-content p {
-    margin: 10px 0;
-}
-
-.read-more {
-    display: inline-block;
-    margin-top: 10px;
-    color: #002f6d;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.read-more:hover {
-    text-decoration: underline;
-}
-
-.project:hover {
-    transform: translateY(-5px);
-}
-
-/* Styles pour les images dans les détails du projet */
-.project-detail img {
-    max-width: 100%; /* Ajuste la largeur maximale à 100% du conteneur */
-    height: auto; /* Conserve les proportions de l'image */
-    display: block; /* Supprime l'espace blanc sous les images */
-    margin: 10px 0; /* Ajoute un espace au-dessus et en dessous des images */
-}
-
-/* Styles pour le footer */
-footer {
-    background-color: #333;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    width: 100%;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1); /* Optionnel : ombre pour séparer visuellement du reste du contenu */
-    position: relative; /* Pour s'assurer que le footer reste en bas */
-}
-
-/* Styles pour les icônes de contact dans le footer */
-.footer-icon img {
-    max-width: 30px; /* Ajuste cette valeur selon tes besoins */
-    height: auto; /* Garde les proportions de l'image */
-    display: inline-block; /* S'assure que les images sont affichées en ligne */
-    margin-right: 10px; /* Ajoute de l'espace entre les icônes */
-}
-
-/* Styles pour les informations de contact */
 .contact-info {
-    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
 }
 
-.contact-info a {
-    color: white;
-    margin-right: 10px;
-    display: inline-block;
+.footer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: var(--transition);
+    opacity: 0;
+    animation: bounceIn 1s ease-out calc(0.7s + var(--delay, 0s)) forwards;
+}
+
+.footer-icon:nth-child(1) { --delay: 0s; }
+.footer-icon:nth-child(2) { --delay: 0.1s; }
+.footer-icon:nth-child(3) { --delay: 0.2s; }
+.footer-icon:nth-child(4) { --delay: 0.3s; }
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-180deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05) rotate(-10deg);
+    }
+    70% {
+        transform: scale(0.9) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.footer-icon:hover {
+    background: var(--accent-color);
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+}
+
+.footer-icon img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+}
+
+.footer-icon:hover img {
+    transform: rotate(10deg);
 }
 
 .contact-details {
-    margin-top: 10px;
-    font-size: 14px; /* Ajuste la taille de la police si nécessaire */
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1s forwards;
 }
 
 .contact-details p {
-    margin: 5px 0;
+    margin: 10px 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .contact-details a {
-    color: white;
+    color: var(--white);
     text-decoration: none;
+    transition: var(--transition);
 }
 
 .contact-details a:hover {
+    color: var(--accent-color);
     text-decoration: underline;
 }
 
-/* Assure-toi que les images dans le contenu principal sont limitées en taille */
-.company img {
-    max-width: 100px; /* Ajuste cette valeur selon tes besoins */
-    height: auto; /* Conserve les proportions de l'image */
-    margin-right: 10px; /* Ajoute un espace entre les images et le texte */
-    vertical-align: middle; /* Aligne les images avec le texte */
+/* Animations de scroll */
+.scroll-animation {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Ajuste les images du footer */
-.footer-icon img {
-    max-width: 30px; /* Ajuste cette valeur pour les icônes du footer */
-    height: auto;
-    margin: 0 10px; /* Espace entre les icônes */
+.scroll-animation.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-/* Styles pour les sections de contact */
-.contact-info,
-.map-container {
-    margin-bottom: 30px; /* Assure suffisamment d'espace entre les éléments */
+/* Effet de particules flottantes */
+.floating-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
 }
 
-/* Responsive Styles pour le menu */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: floatParticle 15s infinite linear;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
+    :root {
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
     .nav-menu {
-        display: none; /* Caché par défaut sur les petits écrans */
-        position: absolute;
-        top: 60px; /* Ajuster si nécessaire */
+        display: none;
+        position: fixed;
+        top: 80px;
+        left: 0;
         right: 0;
-        width: 100%;
-        background-color: #053daeea;
+        background: rgba(37, 99, 235, 0.98);
+        backdrop-filter: blur(20px);
         flex-direction: column;
         gap: 0;
-        padding: 0;
-        margin: 0;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        z-index: 1000;
+        padding: 20px;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transform: translateY(-20px);
+        opacity: 0;
+        transition: var(--transition);
     }
 
     .nav-menu.open {
-        display: flex; /* Affiche le menu lorsque le burger est cliqué */
+        display: flex;
+        transform: translateY(0);
+        opacity: 1;
     }
 
     .nav-menu li {
-        margin: 0;
+        width: 100%;
+        margin: 5px 0;
     }
 
     .nav-menu a {
-        padding: 15px;
-        text-align: center;
+        padding: 15px 20px;
+        justify-content: center;
+        border-radius: 12px;
+        width: 100%;
     }
 
     .burger-menu {
-        display: block; /* Affiche le menu burger sur les petits écrans */
+        display: block;
     }
 
-    .burger-menu.active div:nth-child(1) {
-        transform: rotate(-45deg) translate(-5px, 6px);
+    .hero-section h1 {
+        font-size: 2.5rem;
     }
 
-    .burger-menu.active div:nth-child(2) {
-        opacity: 0;
+    .hero-section p {
+        font-size: 1.1rem;
     }
 
-    .burger-menu.active div:nth-child(3) {
-        transform: rotate(45deg) translate(-5px, -6px);
+    .article-detail,
+    .articles,
+    .project-detail,
+    .company,
+    .contact {
+        padding: 30px 20px;
+        margin: 20px 0;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
     }
 
     .contact-info {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
     }
 
-    .contact-info a {
-        margin: 5px 0; /* Ajoute de l'espace entre les icônes de contact */
+    .footer-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    main {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 60px 15px;
+        margin: -20px -10px 40px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .article-detail,
+    .articles,
+    .project-detail,
+    .company,
+    .contact {
+        padding: 20px 15px;
     }
 }
