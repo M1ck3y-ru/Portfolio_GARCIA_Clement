@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille cyber · Clément Garcia</title>
+<meta name="description" content="Veille cybersécurité de Clément Garcia : actualités résumées et analysées.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23b8f5d0'%3ECG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet de veille d'un consultant : le fait, puis l'avis, court.
+   IDEA: une revue de presse annotée — chaque article finit par une note en marge, sur aplat menthe.
+   PICTURE: l'en-tête noir porte le sommaire ; chaque fiche a sa note d'analyse en menthe.
+   COLOUR and TYPE: même charte que l'accueil : noir, blanc, menthe ; Space Grotesk + Inter.
+   LAYOUT: en-tête noir + sommaire, puis une colonne de lecture de 70 caractères. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0e);--soft:light-dark(#f3f4f2,#15171b);--ink:light-dark(#0b0c0e,#f1f2f0);--mute:light-dark(#5b6068,#a1a7b0);--line:light-dark(#e2e4e0,#262a30);--mint:#b8f5d0;--black:#0b0c0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid #2bbf74;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.mono{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--black);color:var(--mint);font:700 16px "Space Grotesk",sans-serif;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute);display:inline-block;padding:10px 0}nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
+</style>
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="mono" href="index.html" aria-label="Accueil">CG</a>
+  <ul><li><a href="index.html">Accueil</a></li><li><a href="index.html#parcours">Parcours</a></li><li><a href="index.html#projets">Projets</a></li><li><a href="veille.html" aria-current="page">Veille</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.top{background:var(--black);color:#f1f2f0;padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.top h1{font-size:clamp(48px,7vw,92px);line-height:.95;margin:0 0 16px;letter-spacing:-.035em}
+.top h1 span{color:var(--mint)}
+.top p{color:#a1a7b0;margin:0;max-width:44ch}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid #262a30}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid #262a30;text-decoration:none}
+.toc small{display:block;color:#a1a7b0;font-size:13px}.toc strong{font:700 18px/1.25 "Space Grotesk",sans-serif}
+.toc a:hover strong{color:var(--mint)}
+@media(max-width:860px){.top .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="wrap">
+  <div><h1>Veille<br><span>cyber.</span></h1><p>Des actualités résumées, puis mon analyse : ce que l'incident change pour une équipe sécurité.</p></div>
+  <ul class="toc">
+    <li><a href="#copilot"><div><small>Vulnérabilité cloud</small><strong>Une faille SSRF dans Microsoft Copilot Studio</strong></div><span>↓</span></a></li>
+    <li><a href="#uber"><div><small>RGPD</small><strong>Uber condamné à 290 M€</strong></div><span>↓</span></a></li>
+    <li><a href="#boulanger"><div><small>Fuite de données</small><strong>Boulanger : ce qui a vraiment fuité</strong></div><span>↓</span></a></li>
+    <li><a href="#predator"><div><small>Logiciel espion</small><strong>Predator refait surface</strong></div><span>↓</span></a></li>
+  </ul>
+</div></header>
+
+<style>
+main{padding:clamp(24px,4vw,56px) max(5vw,18px)}
+article{max-width:760px;margin:0 auto;padding:clamp(32px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+article:last-child{border-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.meta span{font:500 13px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+article h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 20px;text-wrap:balance}
+article p{margin:0 0 16px}
+.facts{margin:20px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.facts li{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--mute)}
+.facts b{display:block;font:700 22px/1.15 "Space Grotesk",sans-serif;color:var(--ink);white-space:nowrap}
+.note{background:var(--mint);color:#0b0c0e;border-radius:16px;padding:22px 24px;margin:24px 0 16px}
+.note b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:6px}
+.note p{margin:0}
+.src{font-size:14px;color:var(--mute)}
+</style>
+<main>
+  <article id="copilot">
+    <div class="meta"><span>Vulnérabilité</span><span>CVE-2024-38206</span><span>SSRF</span></div>
+    <h2>Une faille SSRF dans Microsoft Copilot Studio</h2>
+    <p>Des chercheurs de Tenable ont trouvé une vulnérabilité de type SSRF (falsification de requêtes côté serveur) dans Copilot Studio. Ce type de faille apparaît quand une application va chercher une ressource distante sans bien vérifier l'adresse fournie : l'attaquant s'en sert pour faire envoyer des requêtes vers des cibles internes, normalement protégées par un pare-feu.</p>
+    <p>Ici, un utilisateur authentifié pouvait contourner les protections et atteindre des ressources internes d'Azure, comme le service de métadonnées des instances (IMDS) et des instances internes de Cosmos DB. Le risque était aggravé par l'architecture multi-locataire : l'infrastructure étant partagée, les données de nombreux clients étaient potentiellement exposées. Microsoft a corrigé la faille, sans action requise côté utilisateurs.</p>
+    <ul class="facts"><li><b>SSRF</b>type de faille</li><li><b>Azure</b>IMDS et Cosmos DB internes</li><li><b>Corrigée</b>par Microsoft</li></ul>
+    <div class="note"><b>Mon analyse</b><p>Les assistants d'IA ajoutent une nouvelle surface d'attaque, et des failles classiques comme la SSRF y deviennent plus graves quand l'infrastructure est mutualisée. Ces outils doivent passer par les mêmes revues de sécurité que n'importe quelle application exposée.</p></div>
+    <p class="src">Source : <a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener">Le Monde Informatique</a></p>
+  </article>
+
+  <article id="uber">
+    <div class="meta"><span>RGPD</span><span>Sanction</span><span>Transferts hors UE</span></div>
+    <h2>Uber condamné à 290 M€ pour ses transferts de données</h2>
+    <p>L'autorité néerlandaise de protection des données a infligé à Uber une amende de 290 millions d'euros. L'entreprise a envoyé vers les États-Unis des données de chauffeurs européens sans les garanties exigées par le RGPD, en particulier sans les clauses contractuelles types approuvées par l'Union européenne.</p>
+    <p>Les données concernées étaient sensibles : localisation, photos, informations de paiement, pièces d'identité, et parfois données pénales ou médicales. Les faits couvrent la période d'août 2021 à novembre 2023, après l'invalidation du Safe Harbor puis du Privacy Shield par la Cour de justice de l'UE. L'affaire part d'une plainte de la Ligue des droits de l'Homme, qui représentait plus de 170 chauffeurs. Uber conteste la décision et a annoncé faire appel.</p>
+    <ul class="facts"><li><b>290 M€</b>d'amende</li><li><b>2021 — 2023</b>période en cause</li><li><b>170+</b>chauffeurs plaignants</li></ul>
+    <div class="note"><b>Mon analyse</b><p>Le transfert de données hors UE reste un vrai sujet de conformité, pas une formalité juridique. Cartographier les flux et vérifier leur base légale fait partie du travail d'une équipe sécurité, au même titre que la protection technique.</p></div>
+    <p class="src">Source : <a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener">Le Monde Informatique</a></p>
+  </article>
+
+  <article id="boulanger">
+    <div class="meta"><span>Fuite de données</span><span>Septembre 2024</span></div>
+    <h2>Boulanger : ce qui a vraiment fuité</h2>
+    <p>L'enseigne Boulanger a subi une fuite de données dans la nuit du 6 au 7 septembre 2024. Adresses, e-mails et numéros de téléphone de clients ont été exposés, mais pas les données bancaires. L'entreprise a prévenu ses clients du risque d'escroqueries menées en se faisant passer pour elle.</p>
+    <p>Au même moment, un pirate a mis en vente sur le dark web une base de 28 millions de lignes présentée comme venant de Boulanger. Le chercheur Clément Domingo (SaxX) a mis en doute son authenticité : le vendeur était récent et peu crédible dans le milieu. Boulanger a de son côté sécurisé ses systèmes, et ses sites et applications ont continué de fonctionner.</p>
+    <ul class="facts"><li><b>6–7 sept.</b>nuit de la fuite</li><li><b>0</b>donnée bancaire touchée</li><li><b>28 M</b>lignes revendiquées, non vérifiées</li></ul>
+    <div class="note"><b>Mon analyse</b><p>Après une fuite, la menace se déplace vers le phishing ciblé. Prévenir vite les clients compte autant que corriger le système, et il faut garder la tête froide face aux revendications des vendeurs de données.</p></div>
+    <p class="src">Source : <a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener">Le Monde Informatique</a></p>
+  </article>
+
+  <article id="predator">
+    <div class="meta"><span>Logiciel espion</span><span>iOS · Android</span></div>
+    <h2>Le spyware Predator refait surface</h2>
+    <p>Predator, logiciel espion développé par Intellexa et commercialisé via Cytrox depuis 2019, cible les smartphones iOS et Android. Il peut enregistrer les appels, accéder à des messageries comme Signal ou WhatsApp et masquer une partie de son activité.</p>
+    <p>Malgré les sanctions américaines, une analyse d'Insikt Group montre que son infrastructure est de nouveau active, avec une couche d'anonymisation supplémentaire qui complique le travail des chercheurs. Il viserait notamment des personnalités publiques, des journalistes et des lanceurs d'alerte, entre autres en République démocratique du Congo et en Angola. Aucun exploit « zéro clic » n'est démontré à ce stade, mais l'outil reste redoutable via les failles des navigateurs.</p>
+    <ul class="facts"><li><b>2019</b>commercialisé depuis</li><li><b>iOS · Android</b>plateformes ciblées</li></ul>
+    <div class="note"><b>Mon analyse</b><p>Les sanctions ne suffisent pas à arrêter les éditeurs de spyware : ils s'adaptent. Pour les profils exposés, les bases restent les mêmes : mises à jour rapides, mode de verrouillage quand il existe, et sensibilisation.</p></div>
+    <p class="src">Source : <a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener">Le Monde Informatique</a></p>
+  </article>
+</main>
+
+<style>
+footer{background:var(--black);color:#7d838c;padding:22px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{color:#f1f2f0}
+</style>
+<footer><div class="wrap"><span>© <span id="y">2026</span> Clément Garcia</span><a href="index.html#contact">Me contacter</a></div></footer>
+
+<script>{const y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear()}</script>
+</body>
+</html>
